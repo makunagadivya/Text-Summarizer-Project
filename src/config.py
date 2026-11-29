@@ -1,0 +1,7 @@
+MODEL_CHECKPOINT = "t5-small"
+PREFIX = "summarize: "
+MAX_INPUT_LEN = 512
+MAX_TARGET_LEN = 128
+TRAIN_SIZE = 20000
+VAL_SIZE = 1000
+MODEL_DIR = "models/summarizer"
