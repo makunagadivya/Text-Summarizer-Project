@@ -7,5 +7,5 @@ VAL_SIZE = 1000
 import os
 
 LOCAL_MODEL = "models/summarizer"
-HUB_MODEL = "DELL/t5-summarizer"
+HUB_MODEL = "DivyaMaku/t5-summarizer"
 MODEL_DIR = os.getenv("MODEL_DIR") or (LOCAL_MODEL if os.path.isdir(LOCAL_MODEL) else HUB_MODEL)

@@ -1,6 +1,6 @@
 from huggingface_hub import HfApi
 
-REPO = "DELL/t5-summarizer"
+REPO = "DivyaMaku/t5-summarizer"
 api = HfApi()
 api.create_repo(REPO, repo_type="model", exist_ok=True)
 api.upload_folder(folder_path="models/summarizer", repo_id=REPO,
