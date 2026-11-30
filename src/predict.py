@@ -1,9 +1,9 @@
 import torch
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
-from src.config import MODEL_DIR, PREFIX, MAX_INPUT_LEN
+from src.config import MODEL_DIR, MODEL_CHECKPOINT, PREFIX, MAX_INPUT_LEN
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
-tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_CHECKPOINT)
 model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_DIR).to(device)
 model.eval()
 
