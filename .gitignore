@@ -3,3 +3,5 @@ models/
 data/
 __pycache__/
 *.zip
+node_modules/
+frontend/dist/

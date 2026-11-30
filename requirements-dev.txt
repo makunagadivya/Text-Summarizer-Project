@@ -1,0 +1,10 @@
+transformers
+datasets
+evaluate
+rouge_score
+torch
+accelerate
+sentencepiece
+streamlit
+fastapi
+uvicorn

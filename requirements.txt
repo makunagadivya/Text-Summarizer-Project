@@ -1,8 +1,5 @@
-transformers
-datasets
-evaluate
-rouge_score
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch
-accelerate
+transformers
 sentencepiece
 streamlit

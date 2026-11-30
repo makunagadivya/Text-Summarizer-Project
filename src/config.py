@@ -4,4 +4,8 @@ MAX_INPUT_LEN = 512
 MAX_TARGET_LEN = 128
 TRAIN_SIZE = 20000
 VAL_SIZE = 1000
-MODEL_DIR = "models/summarizer"
+import os
+
+LOCAL_MODEL = "models/summarizer"
+HUB_MODEL = "DELL/t5-summarizer"
+MODEL_DIR = os.getenv("MODEL_DIR") or (LOCAL_MODEL if os.path.isdir(LOCAL_MODEL) else HUB_MODEL)
