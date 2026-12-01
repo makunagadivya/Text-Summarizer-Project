@@ -1,7 +1,7 @@
 import html
 import streamlit as st
 
-st.set_page_config(page_title="Cosmic Summarizer", page_icon="🪐", layout="centered")
+st.set_page_config(page_title="Text Summarizer", page_icon="📝", layout="wide")
 
 SAMPLE = (
     "The city council voted on Tuesday to approve a new public transport plan that will "
@@ -16,84 +16,75 @@ SAMPLE = (
 st.markdown(
     """
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
-.stApp {
-  background-color: #04050f;
-  background-image:
-    radial-gradient(circle at 40px calc(100% - 40px), #ff9a8b 0, #c04df9 110px, #3a1c71 210px, transparent 212px),
-    radial-gradient(circle at calc(100% - 20px) 90px, #9be7ff 0, #3a7bd5 50px, #0b1f4d 85px, transparent 87px),
-    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
-    radial-gradient(1px 1px at 90px 140px, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 160px 70px, #cbd5ff, transparent),
-    radial-gradient(1px 1px at 230px 200px, #fff, transparent),
-    radial-gradient(1px 1px at 60px 220px, #ffd6f5, transparent),
-    radial-gradient(ellipse at 15% 10%, rgba(94,53,177,.55), transparent 55%),
-    radial-gradient(ellipse at 85% 75%, rgba(14,90,160,.5), transparent 55%);
-  background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat, repeat, no-repeat, no-repeat;
-  background-size: 100% 100%, 100% 100%, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 100% 100%, 100% 100%;
-  background-attachment: fixed;
-  color: #e9e7ff;
+.stApp, .stApp p, .stApp label, .stApp textarea, .stApp button, .stApp h1, .stApp h2, .stApp h3 {
+  font-family: Inter, system-ui, "Segoe UI", sans-serif;
 }
+.stApp { background: #f5f7fb; }
 [data-testid="stHeader"] { background: transparent; }
 #MainMenu, footer { visibility: hidden; }
+.block-container { max-width: 1100px; padding-top: 2rem; padding-bottom: 3rem; }
 
-.block-container, [data-testid="stMainBlockContainer"] {
-  max-width: 760px;
-  background: rgba(16, 14, 40, 0.6);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(160, 140, 255, 0.28);
-  border-radius: 22px;
-  box-shadow: 0 0 70px rgba(124, 92, 255, 0.18);
-  padding: 2rem 2rem 2.5rem !important;
-  margin-top: 1.5rem;
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 1.4rem; }
+.logo {
+  width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center;
+  justify-content: center; color: #fff; font-weight: 700;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
 }
+.brand-name { font-weight: 700; color: #111827; line-height: 1.1; }
+.brand-sub { font-size: .8rem; color: #6b7280; }
+.hero-title { font-size: 2.1rem; font-weight: 700; color: #111827; margin: 0 0 .4rem; letter-spacing: -.02em; }
+.hero-lead { color: #4b5563; max-width: 680px; margin: 0 0 1.6rem; line-height: 1.6; }
 
-.hero { text-align: center; margin-bottom: 1rem; }
-.badge {
-  display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: .8rem;
-  background: rgba(124, 92, 255, .18); border: 1px solid rgba(160, 140, 255, .35);
+.st-key-inputcard, .st-key-outputcard {
+  background: #ffffff; border: 1px solid #e5e7eb !important; border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
+  padding: .4rem .5rem;
 }
-.cosmic {
-  font-family: Orbitron, system-ui, sans-serif; font-weight: 800; letter-spacing: 2px;
-  font-size: 2.6rem; margin: 14px 0 6px;
-  background: linear-gradient(90deg, #8ec5ff, #c084fc, #ff8fb1);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+.card-title {
+  font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: #6b7280; margin-bottom: .4rem;
 }
-.hero p { color: #b9b5e6; margin: 0; }
 
 .stTextArea textarea {
-  background: rgba(5, 5, 20, .6); color: #f1efff; border-radius: 14px;
-  border: 1px solid rgba(160, 140, 255, .3);
+  border-radius: 10px; border: 1px solid #d1d5db; background: #ffffff; color: #111827;
+  font-size: .98rem; line-height: 1.6;
 }
-.stTextArea label p, .stSlider label p { color: #e9e7ff; font-weight: 600; }
+.stButton > button { border-radius: 10px; font-weight: 600; }
+.stButton > button[kind="primary"],
+.stButton > button[data-testid="stBaseButton-primary"] { width: 100%; padding: .65rem 1rem; }
 
-.stButton > button {
-  width: 100%; border: 0; border-radius: 14px; padding: .7rem; font-weight: 700; color: #fff;
-  background: linear-gradient(90deg, #6d5dfc, #c04df9, #ff6fa5);
-  box-shadow: 0 0 28px rgba(192, 77, 249, .45);
-}
-.stButton > button:hover { color: #fff; box-shadow: 0 0 40px rgba(192, 77, 249, .75); }
+.summary { font-size: 1.05rem; line-height: 1.75; color: #111827; margin: 0 0 1rem; }
+.placeholder { color: #9ca3af; margin: 0; line-height: 1.6; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+.metric { background: #f9fafb; border: 1px solid #eef0f4; border-radius: 12px; padding: .7rem .8rem; }
+.metric b { display: block; font-size: 1.25rem; color: #111827; }
+.metric span { font-size: .78rem; color: #6b7280; }
 
-.summary-box {
-  margin-top: 1rem; padding: 1.1rem 1.2rem; border-radius: 16px;
-  background: rgba(124, 92, 255, .12); border: 1px solid rgba(160, 140, 255, .3);
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 1.6rem; }
+.step { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1rem 1.1rem; }
+.step i {
+  font-style: normal; display: inline-block; width: 24px; height: 24px; border-radius: 50%;
+  background: #eef2ff; color: #4f46e5; text-align: center; line-height: 24px;
+  font-weight: 700; font-size: .8rem; margin-bottom: .5rem;
 }
-.summary-box h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
-.summary-box p { margin: 0 0 .8rem; line-height: 1.75; font-size: 1.05rem; color: #f5f3ff; }
-.stats span {
-  display: inline-block; margin: 0 8px 6px 0; padding: 4px 12px; border-radius: 999px;
-  font-size: .85rem; color: #c9c5f0; background: rgba(124, 92, 255, .15);
-  border: 1px solid rgba(160, 140, 255, .28);
+.step b { color: #111827; display: block; margin-bottom: .25rem; }
+.step span { color: #6b7280; font-size: .9rem; line-height: 1.5; }
+.foot { color: #9ca3af; font-size: .82rem; text-align: center; margin-top: 1.6rem; }
+
+@media (max-width: 760px) {
+  .metrics, .steps { grid-template-columns: 1fr; }
+  .hero-title { font-size: 1.6rem; }
 }
-.foot { text-align: center; color: #8e8ab8; font-size: .85rem; margin-top: 1.2rem; }
 </style>
 
-<div class="hero">
-  <span class="badge">🪐 Fine-tuned T5 transformer · NLP</span>
-  <h1 class="cosmic">Cosmic Summarizer</h1>
-  <p>Drop in a long article. Get the essence back at light speed.</p>
+<div class="brand">
+<div class="logo">T</div>
+<div><div class="brand-name">Text Summarizer</div><div class="brand-sub">Abstractive summarization · fine-tuned T5</div></div>
 </div>
+<h1 class="hero-title">Summarize long articles in seconds</h1>
+<p class="hero-lead">Paste a news article and get a concise summary written in new words, generated by a T5 transformer fine-tuned on the CNN/DailyMail dataset.</p>
 """,
     unsafe_allow_html=True,
 )
@@ -109,38 +100,67 @@ summarize = load_summarizer()
 
 if "text" not in st.session_state:
     st.session_state.text = ""
+if "result" not in st.session_state:
+    st.session_state.result = None
 
-if st.button("Try sample article"):
-    st.session_state.text = SAMPLE
+left, right = st.columns(2, gap="large")
 
-text = st.text_area("🌌 Your transmission", key="text", height=220,
-                    placeholder="Paste at least 50 words of a news article...")
-length = st.slider("Summary length (max tokens)", 40, 200, 100)
-words = len(text.split())
-st.caption(f"{words} words" + ("  (minimum 50)" if words < 50 else ""))
-
-if st.button("🚀 Launch summary"):
-    if words < 50:
-        st.warning("Please enter at least 50 words.")
-    else:
-        with st.spinner("Scanning the cosmos..."):
-            summary = summarize(text, max_len=length)
-        out_words = len(summary.split())
-        reduced = max(0, round((1 - out_words / words) * 100))
-        st.markdown(
-            f"""
-<div class="summary-box">
-  <h3>✨ Summary</h3>
-  <p>{html.escape(summary)}</p>
-  <div class="stats">
-    <span>📄 {words} words in</span>
-    <span>✂️ {out_words} words out</span>
-    <span>📉 {reduced}% shorter</span>
-  </div>
-</div>
-""",
-            unsafe_allow_html=True,
+with left:
+    with st.container(border=True, key="inputcard"):
+        st.markdown('<div class="card-title">Input</div>', unsafe_allow_html=True)
+        if st.button("Use sample article"):
+            st.session_state.text = SAMPLE
+        text = st.text_area(
+            "Article text", key="text", height=260,
+            placeholder="Paste at least 50 words of a news article...",
+            label_visibility="collapsed",
         )
+        length = st.slider("Maximum summary length (tokens)", 40, 200, 100)
+        words = len(text.split())
+        st.caption(f"{words} words" + ("  ·  minimum 50 required" if words < 50 else ""))
 
-st.markdown('<div class="foot">Built with Streamlit · Hugging Face Transformers · T5</div>',
-            unsafe_allow_html=True)
+        if st.button("Summarize", type="primary"):
+            if words < 50:
+                st.warning("Please enter at least 50 words.")
+            else:
+                with st.spinner("Generating summary..."):
+                    summary = summarize(text, max_len=length)
+                out_words = len(summary.split())
+                st.session_state.result = {
+                    "summary": summary,
+                    "in": words,
+                    "out": out_words,
+                    "reduced": max(0, round((1 - out_words / words) * 100)),
+                }
+
+with right:
+    with st.container(border=True, key="outputcard"):
+        st.markdown('<div class="card-title">Summary</div>', unsafe_allow_html=True)
+        r = st.session_state.result
+        if r:
+            st.markdown(
+                f'<p class="summary">{html.escape(r["summary"])}</p>'
+                '<div class="metrics">'
+                f'<div class="metric"><b>{r["in"]}</b><span>Words in</span></div>'
+                f'<div class="metric"><b>{r["out"]}</b><span>Words out</span></div>'
+                f'<div class="metric"><b>{r["reduced"]}%</b><span>Shorter</span></div>'
+                "</div>",
+                unsafe_allow_html=True,
+            )
+            st.download_button("Download summary (.txt)", r["summary"], file_name="summary.txt")
+        else:
+            st.markdown(
+                '<p class="placeholder">Your summary will appear here. '
+                "Paste an article on the left, or use the sample, then click Summarize.</p>",
+                unsafe_allow_html=True,
+            )
+
+st.markdown(
+    '<div class="steps">'
+    '<div class="step"><i>1</i><b>Tokenize</b><span>The article is split into sub-word tokens (up to 512).</span></div>'
+    '<div class="step"><i>2</i><b>Encode and decode</b><span>A fine-tuned T5 model reads the text and writes a new summary.</span></div>'
+    '<div class="step"><i>3</i><b>Beam search</b><span>Four candidate summaries are compared and the best one is returned.</span></div>'
+    "</div>"
+    '<div class="foot">T5-small fine-tuned on 20k CNN/DailyMail articles · Hugging Face Transformers · Streamlit</div>',
+    unsafe_allow_html=True,
+)
